@@ -3,7 +3,7 @@
 Set up Nextcloud, select your applications and review the plan before installing.
 
 > **Stable v1.0.0:** get the installer from the
-> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0).
+> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0-20261116).
 
 Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 

@@ -1,6 +1,6 @@
 # Software versions
 
-> [Stable v1.0.0 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0).
+> [Stable v1.0.0 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0-20261116).
 
 ## Choose versions
 

@@ -5,7 +5,7 @@
 Build your own Nextcloud server on FreeBSD. Choose ONLYOFFICE, Euro-Office,
 Collabora CODE, or Nextcloud without an office server.
 
-**Stable v1.0.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0).
+**Stable v1.0.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0-20261116).
 
 - [Installation guide](Installation-Guide) — follow the wizard from settings to your first login.
 - [Host preparation](Coexistence) — prepare networking and PF before installing.
