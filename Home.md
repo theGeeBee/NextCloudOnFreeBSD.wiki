@@ -1,1 +1,40 @@
-Welcome to the NextcloudOnFreeBSD wiki!
+![NextcloudOnFreeBSD](images/logoheader.png)
+
+# NextcloudOnFreeBSD
+
+Build your own Nextcloud server on FreeBSD. Choose ONLYOFFICE, Euro-Office,
+Collabora CODE, or Nextcloud without an office server.
+
+**Stable v1.0.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0).
+
+- [Installation guide](Installation-Guide) — follow the wizard from settings to your first login.
+- [Host preparation](Coexistence) — prepare networking and PF before installing.
+- [Port forwarding](Installation-Guide#port-forwarding) — prepare your router for HTTPS, Talk and optional administrator access.
+- [Install with a JSON recipe](Unattended-CLI-install) — prepare your settings in a file before you start.
+- [Software versions](Software-Versions) — choose Nextcloud, PHP and MariaDB versions.
+- [External storage and firewall rules](External-Storage) — connect existing storage or allow additional outbound traffic.
+- [Uninstall an instance](Uninstall) — remove the services while keeping your application data.
+- [Repository](https://github.com/theGeeBee/NextcloudOnFreeBSD)
+
+You will need **FreeBSD 15.1-RELEASE amd64**, ZFS and root access outside a jail.
+Client Push is included. Selecting Talk adds a dedicated HPB/TURN jail alongside
+any office choice. You can install multiple instances on one managed host;
+each has its own storage and private network. Switching office backends after
+installation isn't supported yet.
+
+Optional **External files** connects Nextcloud to existing SFTP or HTTP/HTTPS
+storage, with any office or Talk choice. Set up connections in Nextcloud after
+installation.
+
+Use **Advanced software settings** to change the defaults: Nextcloud 35, PHP 8.5
+and MariaDB 12.3. Untested choices produce a warning, not a block; the selected
+software must still be available and able to run together.
+
+## Ongoing administration
+
+Keep your original installer for Resume, recovery and removal. Installation and
+removal need your attendance and a fresh SSH connection to confirm network access.
+
+The installer's backup/restore commands and upgrade assistant are unavailable for
+new installations. Manage updates and maintain your own backups. Removal's
+optional database/configuration capture is not a full backup; see [Uninstall](Uninstall).
