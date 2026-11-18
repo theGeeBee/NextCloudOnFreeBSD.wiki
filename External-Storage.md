@@ -5,7 +5,7 @@
 In **Applications**, enable **External files** to connect Nextcloud to existing
 SFTP or HTTP/HTTPS storage. It is off by default, even when you select all apps.
 You can use it with any office choice, with or without Talk. SMB/CIFS and FTP/FTPS
-are not included as installer options in v1.0.0.
+are not included as installer options.
 
 After installation, open **Administration settings → External storage** in
 Nextcloud. Add your storage server, enter its credentials and choose who can

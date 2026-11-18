@@ -39,7 +39,7 @@ or shared across instances.
 
 Add `"external_storage": true` to enable External files for SFTP or HTTP/HTTPS
 storage. It is off by default. SMB/CIFS and FTP/FTPS are not installer options
-in v1.0.0; leave `external_storage_smb` and `external_storage_ftp` out of new recipes.
+in this release; leave `external_storage_smb` and `external_storage_ftp` out of new recipes.
 
 The examples include `"custom_egress": "v1"` so you can add custom firewall rules
 for each instance. See [external storage and custom firewall rules](External-Storage).

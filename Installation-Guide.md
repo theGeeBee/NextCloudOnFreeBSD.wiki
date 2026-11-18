@@ -2,20 +2,26 @@
 
 Set up Nextcloud, select your applications and review the plan before installing.
 
-> **Stable v1.0.0:** get the installer from the
-> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0-20261116).
+> **Stable v1.0.1:** get the installer from the
+> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).
 
 Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 
 ## Before you start
 
-- Use **FreeBSD 15.1-RELEASE amd64** and a healthy ZFS pool; run as root outside a jail.
+- **Requires FreeBSD 15 or later (amd64).**
+- Use a healthy ZFS pool; run as root outside a jail.
 - Complete [host preparation](Coexistence), including PF and bridge settings.
 - Give the host a fixed IPv4 address and prepare a public HTTPS hostname.
 - Allow enough storage and memory; **16 GiB RAM or more** is recommended for defaults.
 - Euro-Office and CODE require working bhyve hardware or nested virtualization.
 - Keep console recovery access and a second independent SSH connection available.
 - Use the original retained installer for existing installations; no migration is provided.
+
+*Tested on FreeBSD 15.1-RELEASE, 15.2-STABLE and 16-CURRENT.*
+
+Fresh installation accepts FreeBSD 15+ RELEASE, STABLE and CURRENT versions.
+Use a maintained RELEASE for production.
 
 The public WAN address may be static or dynamic. There is one hostname-based flow,
 without a WAN-IP prompt. You manage DNS, router/proxy forwarding and future address

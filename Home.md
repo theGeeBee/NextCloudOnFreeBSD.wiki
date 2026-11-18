@@ -5,7 +5,7 @@
 Build your own Nextcloud server on FreeBSD. Choose ONLYOFFICE, Euro-Office,
 Collabora CODE, or Nextcloud without an office server.
 
-**Stable v1.0.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.0-20261116).
+**Stable v1.0.1:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).
 
 - [Installation guide](Installation-Guide) — follow the wizard from settings to your first login.
 - [Host preparation](Coexistence) — prepare networking and PF before installing.
@@ -16,7 +16,11 @@ Collabora CODE, or Nextcloud without an office server.
 - [Uninstall an instance](Uninstall) — remove the services while keeping your application data.
 - [Repository](https://github.com/theGeeBee/NextcloudOnFreeBSD)
 
-You will need **FreeBSD 15.1-RELEASE amd64**, ZFS and root access outside a jail.
+Requires FreeBSD 15 or later (amd64).
+You also need ZFS and root access outside a jail.
+
+*Tested on FreeBSD 15.1-RELEASE, 15.2-STABLE and 16-CURRENT.*
+
 Client Push is included. Selecting Talk adds a dedicated HPB/TURN jail alongside
 any office choice. You can install multiple instances on one managed host;
 each has its own storage and private network. Switching office backends after
