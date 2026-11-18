@@ -20,8 +20,13 @@ Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 
 *Tested on FreeBSD 15.1-RELEASE, 15.2-STABLE and 16-CURRENT.*
 
-Fresh installation accepts FreeBSD 15+ RELEASE, STABLE and CURRENT versions.
+New deployments accept FreeBSD 15+ RELEASE, STABLE and CURRENT versions.
 Use a maintained RELEASE for production.
+
+A clean or dedicated FreeBSD host is not required. Install alongside existing
+jails on a suitably configured host; see [host preparation](Coexistence) for
+networking, PF and resource-conflict requirements. The installer creates new
+deployments; it does not adopt or upgrade existing Nextcloud installations.
 
 The public WAN address may be static or dynamic. There is one hostname-based flow,
 without a WAN-IP prompt. You manage DNS, router/proxy forwarding and future address

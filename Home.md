@@ -26,6 +26,11 @@ any office choice. You can install multiple instances on one managed host;
 each has its own storage and private network. Switching office backends after
 installation isn't supported yet.
 
+A clean or dedicated FreeBSD host is not required. Existing jails can share the
+host when networking, PF and resource-conflict requirements are met; see
+[host preparation](Coexistence). The installer creates new deployments; it does
+not adopt or upgrade existing Nextcloud installations.
+
 Optional **External files** connects Nextcloud to existing SFTP or HTTP/HTTPS
 storage, with any office or Talk choice. Set up connections in Nextcloud after
 installation.

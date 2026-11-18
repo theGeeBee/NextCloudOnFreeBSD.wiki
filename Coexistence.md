@@ -1,7 +1,12 @@
 # Prepare the FreeBSD host
 
-Other jails can share the host when their configuration meets the requirements
-below. The installer checks for conflicts before installation.
+A clean or dedicated FreeBSD host is not required. Other jails can share the host
+when their configuration meets the requirements below. The installer checks for
+conflicts before installation.
+
+The installer creates new deployments; it does not adopt or upgrade existing
+Nextcloud installations. A new deployment does not require reinstalling FreeBSD
+or removing unrelated jails that meet these coexistence requirements.
 
 It uses its own Bastille configuration at
 `/usr/local/etc/bastille/nextcloudonfreebsd.conf` and storage under
