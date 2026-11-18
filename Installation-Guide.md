@@ -1,6 +1,6 @@
 # Installation guide
 
-Set up Nextcloud, select your applications and review the plan before installing.
+The default is **Nextcloud 35**. Select your applications and review the plan before installing.
 
 > **Stable v1.0.1:** get the installer from the
 > [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).

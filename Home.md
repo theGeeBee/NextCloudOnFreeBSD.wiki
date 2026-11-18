@@ -2,13 +2,26 @@
 
 # NextcloudOnFreeBSD
 
-Build your own Nextcloud server on FreeBSD. Choose ONLYOFFICE, Euro-Office,
-Collabora CODE, or Nextcloud without an office server.
+**An integrated Nextcloud installer for FreeBSD.**
+
+NextcloudOnFreeBSD sets up **Nextcloud 35** by default and its supporting services
+through one guided installer. Think of it as an AIO-style setup experience built
+around FreeBSD: ZFS storage, isolated jails, HTTPS, and optional office and Talk services.
+
+Nextcloud runs natively in a FreeBSD jail. Choose native ONLYOFFICE, or Euro-Office
+or Collabora CODE in a dedicated Linux VM—or install Nextcloud without an office
+server. The installer handles their configuration and connections.
+
+This is an independent project—not official Nextcloud AIO or a FreeBSD port of it.
+It focuses on installation and integration; ongoing updates and backups remain
+under your control.
 
 **Stable v1.0.1:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).
 
 - [Installation guide](Installation-Guide) — follow the wizard from settings to your first login.
 - [Host preparation](Coexistence) — prepare networking and PF before installing.
+- [Architecture](Architecture) — understand the datasets, jails, office VMs and private networks.
+- [Comparison with Nextcloud AIO](Nextcloud-AIO-comparison) — compare setup, architecture and ongoing management.
 - [Port forwarding](Installation-Guide#port-forwarding) — prepare your router for HTTPS, Talk and optional administrator access.
 - [Install with a JSON recipe](Unattended-CLI-install) — prepare your settings in a file before you start.
 - [Software versions](Software-Versions) — choose Nextcloud, PHP and MariaDB versions.
