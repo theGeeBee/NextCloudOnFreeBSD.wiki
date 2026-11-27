@@ -4,10 +4,37 @@ Normal removal deletes the selected instance's jails/VM registration, private
 networking and owned startup configuration. **Application datasets, their snapshots
 and office VM disks stay on the host.** Other instances and shared infrastructure remain.
 
-Use the original installer as root. Save and close editors, disconnect clients and
+Run as root and keep the original installer. Use it unless one of the v1.1
+paths below applies. Save and close editors, disconnect clients and
 end calls. Keep console access and a second independent SSH connection. Removal is
 attended and has no `--yes` flag. Preserve any jail-local TLS keys or service settings
 you need before removal; these are not all kept with the application data.
+
+## Installer compatibility
+
+A compatible newer installer can uninstall a completed,
+eligible v1.1 instance using its saved management receipt. Ownership and
+runtime checks still apply. Keep the original installer for Resume or recovery.
+
+### Compatibility with v1.0.1 installations
+
+NextcloudOnFreeBSD v1.1 can delegate removal of completed v1.0.1 instances to
+their original, authenticated installer.
+
+This requires the original installer at its original location. Application data
+is retained by default.
+
+**Mixed or unverifiable hosts:** The v1.1 handoff refuses if another registered
+instance or saved network entry does not verify as the same v1.0.1 source.
+That check can include retained records; a stopped instance is not excluded
+just because it is stopped.
+
+Keep the original v1.0.1 installer and consult the recovery instructions if
+removal cannot proceed. Do not manually delete shared Bastille or firewall
+configuration.
+
+This limitation does not prevent creating new instances with v1.1, but
+mixed-version removal compatibility has not been validated.
 
 ## 1. Select the instance
 
@@ -19,9 +46,10 @@ sh install.sh remove INSTANCE
 
 Replace `INSTANCE` with your name, or choose **Uninstall instance** in the menu.
 
-## 2. Choose an optional SQL/configuration capture
+## 2. Choose an optional database and configuration export
 
-Removal asks whether to capture Nextcloud SQL and configuration. Alternatively,
+Removal asks whether to export Nextcloud SQL and configuration for manual
+recovery. Alternatively,
 choose one command:
 
 ```sh
@@ -32,8 +60,11 @@ sh install.sh remove INSTANCE --no-backup
 
 With `--backup`, optional `--backup-output DIRECTORY` selects a new absolute private
 directory outside the instance's data, jail roots and saved state. Its parent
-directory must already exist. Capture needs a ready instance and does not start
-stopped services.
+directory must already exist. By default the export goes to a private,
+timestamped directory under `/var/db/cloud-installer/backups/INSTANCE/`.
+It runs after removal confirmation and before deleting the runtime, and it
+temporarily pauses application writes. The instance must be ready with its
+Nextcloud jail running; the installer does not start stopped services.
 
 ![Optional database and configuration capture](images/installation-guide/release-uninstall-capture.png)
 

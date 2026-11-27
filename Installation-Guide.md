@@ -2,8 +2,8 @@
 
 The default is **Nextcloud 35**. Select your applications and review the plan before installing.
 
-> **Stable v1.0.1:** get the installer from the
-> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).
+> **Stable v1.1.0:** get the installer from the
+> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
 
 Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 
@@ -12,13 +12,15 @@ Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 - **Requires FreeBSD 15 or later (amd64).**
 - Use a healthy ZFS pool; run as root outside a jail.
 - Complete [host preparation](Coexistence), including PF and bridge settings.
-- Give the host a fixed IPv4 address and prepare a public HTTPS hostname.
+- Prepare a public HTTPS hostname and an assigned host IPv4 address. Static and
+  DHCP both work; reserve the address if using DHCP.
 - Allow enough storage and memory; **16 GiB RAM or more** is recommended for defaults.
 - Euro-Office and CODE require working bhyve hardware or nested virtualization.
 - Keep console recovery access and a second independent SSH connection available.
 - Use the original retained installer for existing installations; no migration is provided.
 
-*Tested on FreeBSD 15.1-RELEASE, 15.2-STABLE and 16-CURRENT.*
+The v1.1.0 runtime was qualified on FreeBSD 15.1-RELEASE. Earlier default-profile
+tests on 15.2-STABLE and 16-CURRENT do not cover every current profile.
 
 New deployments accept FreeBSD 15+ RELEASE, STABLE and CURRENT versions.
 Use a maintained RELEASE for production.
@@ -30,7 +32,32 @@ deployments; it does not adopt or upgrade existing Nextcloud installations.
 
 The public WAN address may be static or dynamic. There is one hostname-based flow,
 without a WAN-IP prompt. You manage DNS, router/proxy forwarding and future address
-changes; the host and private service addresses stay static.
+changes. The FreeBSD host's ingress IPv4 can be static or DHCP-assigned; the
+installer's private jail and VM addresses stay static.
+
+## Using DHCP on the FreeBSD host
+
+A DHCP reservation is recommended, not required. Set it up before installation:
+
+1. On FreeBSD, run `ifconfig <uplink>` (for example, `ifconfig igb0`). Note
+   the current `inet` address and the interface's `ether` (MAC) address. If
+   your DHCP server identifies the lease by client ID, use that ID instead.
+2. In your router or DHCP server, reserve an available IPv4 address for that
+   lease identity. Prefer reserving the host's current address if possible.
+   If the reservation changes the address, renew the lease from a local
+   console or with out-of-band access so you don't lose your only SSH session.
+3. Confirm `ifconfig <uplink>` shows the reserved address. Use that address
+   as the installer ingress IPv4 (`ingress_address` in a JSON recipe) and as
+   the destination for router forwards or an external reverse proxy's backend.
+   Test the public HTTPS URL from a client after installation.
+
+The reservation stabilizes the host's **LAN** address; it does not stabilize a
+dynamic public WAN address. Keep public DNS or DDNS pointed at your public
+endpoint. If the host lease address changes later, public access and service
+connectivity can break: the installer does not automatically update saved ingress
+settings, PF rules, forwarding, or DNS. Restoring the reserved address is the
+simplest recovery when possible; then check HTTPS and run
+`sh install.sh verify INSTANCE`.
 
 ## Port forwarding
 
@@ -124,6 +151,11 @@ use at least 80 columns × 24 rows, or run `sh install.sh --plain install`.
 Office servers are not shared across instances; installed backends cannot be
 switched. **Client Push is always included.** The default app selection includes
 Calendar, Contacts, Deck, Antivirus, Mail, Notes, Talk and Tasks.
+
+**Enable NextcloudOnFreeBSD branding** defaults to **Enabled**. Choose
+**Disabled** to keep Nextcloud's original branding on the new instance.
+Review shows the selection; use **Edit a section → Applications** to change it.
+The [recipe guide](Unattended-CLI-install) explains the existing JSON option.
 
 Talk adds a separate native HPB/TURN jail. Antivirus needs extra memory and logs
 detections without blocking or deleting files. Choose Nextcloud Mail (default)
@@ -268,6 +300,8 @@ sh install.sh add-user INSTANCE
 ```
 
 Verify does not install, resume or upgrade. `add-user` creates a non-administrator.
+For the v1.1 dashboard and attended update commands, see
+[maintenance actions](Software-Versions#maintain-a-completed-installation-v11).
 Check login, file transfer, office edit/save and selected Talk calls on your network.
 Configure mail accounts and notification email separately, and test your backups.
 
@@ -297,6 +331,10 @@ Keep saved settings, credentials and referenced files unchanged. Follow any
 Resume continues unfinished setup. It reuses the prepared Talk address;
 Verify does not refresh services or firewall rules after a WAN change.
 
-The installer's backup/restore commands and upgrade assistant are unavailable for
-new installations. Manage updates and maintain your own backups. For removal,
-follow [Uninstall an instance](Uninstall).
+For an eligible completed v1.1 instance, use `update-jails` for FreeBSD ports
+packages and `update-vm` for Alpine office VM packages. Review the native proposal,
+restart affected services, and run Verify. See
+[maintenance commands](Software-Versions#maintain-a-completed-installation-v11).
+Manage Nextcloud core, the host OS and jail bases, and Docker images separately.
+Keep tested backups; fresh installations do not include installer-managed backup or
+restore. For removal, see [Uninstall an instance](Uninstall).

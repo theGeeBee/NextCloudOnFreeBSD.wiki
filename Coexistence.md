@@ -72,8 +72,9 @@ Save the bridge values in `/etc/sysctl.conf`. Check for conflicting overrides,
 including `/boot/loader.conf.local`. These settings affect the whole host, so
 check that your other workloads can use them.
 
-Keep a fixed host/LAN IPv4 address. This is separate from the public hostname and
-any changing WAN address. See [port forwarding](Installation-Guide#port-forwarding).
+Keep the host's LAN address stable. Static IPv4 and DHCP both work; a DHCP
+reservation is recommended. This address is separate from the public hostname
+and WAN address. See [Using DHCP on the FreeBSD host](Installation-Guide#using-dhcp-on-the-freebsd-host).
 
 ## Other jails and resource conflicts
 
@@ -91,6 +92,19 @@ If a check fails, correct the reported configuration or resource conflict, then
 choose **Recheck host**. **Edit settings** returns to your draft. Once installation
 has started, follow its recovery message instead; saved Resume settings cannot
 be edited.
+
+## Other bhyve guests
+
+Euro-Office and Collabora can share an initialized `vm-bhyve` manager with
+independently managed guests. The installer registers only its own named
+datastore and private switch. It leaves the manager's default datastore,
+global service setting and boot list alone. On a clean host it sets up a
+default directory without enabling the global `vm` service.
+
+Use the project office service to stop or start just the selected office VM.
+The administrator's `service vm stop` still has vm-bhyve's host-wide scope.
+Uninstall stops and unregisters only the project's VM and retains its disk by
+default. Existing guests and their settings are not changed.
 
 ## After setup
 

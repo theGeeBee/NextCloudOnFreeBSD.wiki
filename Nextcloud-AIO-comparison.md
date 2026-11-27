@@ -8,7 +8,7 @@ and backup management.
 NextcloudOnFreeBSD is an independent project—not official Nextcloud AIO or a
 FreeBSD port of it. Its default is **Nextcloud 35**.
 
-| Area | NextcloudOnFreeBSD v1.0.1 | Official Nextcloud AIO |
+| Area | NextcloudOnFreeBSD v1.1.0 | Official Nextcloud AIO |
 | --- | --- | --- |
 | **Platform** | FreeBSD 15+ (amd64), using an existing ZFS pool | Linux containers through Docker; also documented on Windows and macOS |
 | **Setup interface** | Terminal wizard or JSON recipe | Start the mastercontainer, then use its web interface |
@@ -19,13 +19,17 @@ FreeBSD port of it. Its default is **Nextcloud 35**.
 | **HTTPS** | Let’s Encrypt, supplied certificates or an external HTTPS proxy | Built-in automatic HTTPS or an external reverse proxy |
 | **Networking** | Creates private bridges and manages its PF anchor; checks coexistence requirements | Creates a Docker network and publishes required ports |
 | **Multiple instances** | Built into the installer, with separate storage and private networks | Documented using separate VMs or separate rootless Docker users, with distinct ports |
-| **Updates** | Operator-managed; the upgrade assistant is unavailable for new deployments | Integrated updates, with optional automation |
+| **Updates** | Installer self-update and attended jail/VM package updates; administrator-managed Nextcloud core, host OS and Docker images | Integrated updates, with optional automation |
 | **Backup and restore** | Operator-managed; no integrated backup/restore for new deployments. Retained datasets are not backups | Integrated BorgBackup, scheduling and restoration through the AIO interface |
 | **Existing installations** | Creates new deployments; does not adopt or migrate existing installations | Provides documented migration procedures, including manual steps |
 
 This comparison covers new deployments. It is based on documentation reviewed on
 November 18, 2026—not a hands-on AIO test, an exhaustive feature list or a claim
 of feature parity. AIO features can change; consult its current documentation.
+
+The passive dashboard shows recorded state. See
+[maintenance actions](Software-Versions#maintain-a-completed-installation-v11)
+for supported update, rollback and package commands.
 
 ## Official AIO sources
 

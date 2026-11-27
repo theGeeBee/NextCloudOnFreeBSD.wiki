@@ -45,7 +45,11 @@ The examples include `"custom_egress": "v1"` so you can add custom firewall rule
 for each instance. See [external storage and custom firewall rules](External-Storage).
 
 Use `public_hostname`, not a saved WAN IP. `ingress_address` is the host's assigned
-static IPv4; it may be private behind a router. For Talk, set `talk_media_hostname`,
+IPv4, static or DHCP-assigned; it may be private behind a router. Reserve the
+address if using DHCP: a lease change can break forwarding and service access.
+See [Using DHCP on the FreeBSD host](Installation-Guide#using-dhcp-on-the-freebsd-host)
+for reservation, forwarding and verification steps.
+For Talk, set `talk_media_hostname`,
 normally the web hostname; use a different name if media reaches a different endpoint
 from the HTTPS proxy. It is resolved once for Janus/coturn; TURN uses the hostname.
 Future WAN/DNS and forwarding changes remain yours to manage.
@@ -64,7 +68,9 @@ names are `apache24`, `mariadb123-server/client`, `php85` and matching modules.
 Apps use `occ app:install`. VM offices use official Alpine latest-stable and their
 container's `:latest` tag; Verify/Resume do not update completed workloads.
 
-To disable default project branding, set `"nextcloud_branding": false`.
+To disable default project branding in a recipe, set `"nextcloud_branding": false`.
+In the wizard, choose **Disabled** under **Applications →
+Enable NextcloudOnFreeBSD branding**.
 
 ### Country and timezone
 

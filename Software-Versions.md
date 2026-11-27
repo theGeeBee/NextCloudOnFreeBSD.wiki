@@ -1,6 +1,6 @@
 # Software versions
 
-> [Stable v1.0.1 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.0.1).
+> [Stable v1.1.0 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
 
 ## Choose versions
 
@@ -26,6 +26,11 @@ Any valid numeric selection can be requested. The installer attempts it using
 the existing installation procedure, native `pkg` and Nextcloud `occ`. Download,
 package, Nextcloud and integration failures are reported; the installer does not
 fall back to other versions or silently substitute them.
+
+If the primary Nextcloud signing-key download fails,
+the installer requests the same pinned key from Ubuntu's keyserver over HTTPS.
+The chosen release still needs a valid signature from that key before it can
+be installed.
 
 ## Read the software review
 
@@ -78,6 +83,68 @@ tested combinations. No Python changes are needed. Its current contents are:
 The file changes only review messages. Defaults are set in `resources/versions.json`.
 **Edit the copy intended for new installations.** Keep existing instances' retained
 installers and saved configurations unchanged for Resume and Verify.
+
+## Maintain a completed installation (v1.1)
+
+Open `sh install.sh` for the
+terminal dashboard. It shows the running installer version, instance state and
+recorded Nextcloud selection, office backend and jail release. **Ready** does
+not mean live health; use `sh install.sh verify INSTANCE` for live checks.
+Opening the dashboard does not refresh package repositories or contact the office
+VM. It labels package availability **Not checked**; run a package action to see its
+current proposal.
+
+| Action | Command | What it changes |
+| --- | --- | --- |
+| Update the installer | `sh install.sh self-update` | Offers the verified official stable installer and asks before activating it. Earlier payloads are retained. After first activation, use `sh /var/db/cloud-installer/install.sh` to run the active installer. |
+| Roll back the installer | `sh /var/db/cloud-installer/install.sh self-update --rollback` | Switches back to the previous retained installer, when one is available. It does not roll back applications or packages. |
+| Update jail ports packages | `sh install.sh update-jails INSTANCE` | Refreshes `FreeBSD-ports` in the owned running jails. Review and approve each actual native `pkg` transaction, including removals. Base-system and Nextcloud core upgrades are not started. |
+| Update office VM packages | `sh install.sh update-vm INSTANCE` | For the running owned Euro-Office or Collabora VM, refreshes the same stable Alpine branch, shows an informative `apk` simulation, and asks before updating installed packages, including Docker Engine when selected. Docker images are not updated. |
+
+Self-update changes only the installer. The first activation does not create
+a previous selection for rollback. Keep the original installer and its boot
+helpers for Resume and recovery.
+
+The package actions require a supported, completed v1.1 instance and running
+owned targets. Jail updates run one jail at a time; a later refusal or failure
+does not undo earlier changes. Native package scripts may affect services;
+save and close editors, review each proposal, and arrange manual restarts as
+needed. Manage Nextcloud core and apps, the FreeBSD host and jail bases, Alpine
+release changes, and Docker images separately. Verify does not adopt manually
+replaced office images. Keep tested backups.
+
+After **Update jail ports packages**, services may still be running old
+binaries. Warn users before restarting anything; active requests, calls and
+unsaved edits can be interrupted. Restart only what the transaction affected:
+
+- PHP or PHP extensions: `service php_fpm restart` in the Nextcloud jail.
+- Apache: restart `apache24` for binary or loaded module changes; for
+  configuration-only changes, use a graceful reload after `configtest`.
+- MariaDB or Redis: quiesce Nextcloud requests and jobs as needed, then restart
+  the affected dependency (`mysql-server` or `redis`) and check it is ready
+  before resuming traffic.
+- Native ONLYOFFICE: restart affected Supervisor programs or `supervisord`
+  itself if updated; restart `nginx` if affected, after the document service
+  is ready. For Talk, bring affected dependencies back before signaling. If all
+  Talk services are stopped, start `nats`, `janus`, `turnserver`, then `ncs_signaling`.
+
+If several services are affected, bring dependencies back before PHP-FPM and
+the web frontend. Finish with `sh install.sh verify INSTANCE` and check
+Nextcloud over HTTPS.
+
+Self-update uses the official immutable stable GitHub release. It does not use
+drafts or prereleases, downgrade the installer automatically, or adopt an older
+installation.
+
+Compatible newer installers can use the saved management receipt to **Verify**
+or [uninstall](Uninstall) an eligible completed v1.1 instance. Resume, recovery
+and boot still require the appropriate original installer and helpers; the
+receipt does not grant upgrade, migration or recovery permission.
+
+**v1.0.1:** Keep the authenticated original installer at its original absolute
+path. The v1.1 removal handoff does not apply on mixed installer-version hosts
+with other active instances. The package actions above do not adopt v1.0.1
+instances. See [Uninstall an instance](Uninstall) for the exact limits.
 
 ## Use the same choices in a recipe
 
