@@ -12,6 +12,12 @@ This is an independent project—not official Nextcloud AIO or a FreeBSD port of
 It focuses on installation and integration; ongoing updates and backups remain
 under your control.
 
+Coming from Linux or already running Nextcloud? Start with
+[Why FreeBSD?](https://thegeebee.github.io/NextcloudOnFreeBSD/why-freebsd.html?utm_source=github-wiki&utm_campaign=freebsd-intro)
+for a short introduction, then read the [installation guide](Installation-Guide).
+The installer sets up Nextcloud on a prepared FreeBSD host; it does not install
+FreeBSD itself.
+
 **Stable v1.1.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
 
 ## Explore the features

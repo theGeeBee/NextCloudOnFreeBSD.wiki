@@ -1,6 +1,7 @@
 ### NextcloudOnFreeBSD
 
 - [Home](Home)
+- [Why FreeBSD?](https://thegeebee.github.io/NextcloudOnFreeBSD/why-freebsd.html?utm_source=github-wiki&utm_campaign=freebsd-intro)
 - [Installation guide](Installation-Guide)
 - [Host preparation](Coexistence)
 - [Architecture](Architecture)
