@@ -2,8 +2,10 @@
 
 The default is **Nextcloud 35**. Select your applications and review the plan before installing.
 
-> **Stable v1.1.0:** get the installer from the
-> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
+> **Stable v1.1.1:** get the installer from the
+> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1).
+> This bugfix keeps the verified Alpine image’s repositories and trust keys
+> unchanged when installing Docker with APK in an office VM.
 
 Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 

@@ -18,7 +18,9 @@ for a short introduction, then read the [installation guide](Installation-Guide)
 The installer sets up Nextcloud on a prepared FreeBSD host; it does not install
 FreeBSD itself.
 
-**Stable v1.1.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
+**Stable v1.1.1:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1).
+This bugfix lets Alpine 3.25 office VMs install Docker from the image’s configured
+repositories, keeping APK signature checks in place.
 
 ## Explore the features
 

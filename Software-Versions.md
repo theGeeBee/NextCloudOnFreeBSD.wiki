@@ -1,6 +1,6 @@
 # Software versions
 
-> [Stable v1.1.0 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.0).
+> [Stable v1.1.1 release](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1).
 
 ## Choose versions
 
@@ -100,6 +100,10 @@ current proposal.
 | Roll back the installer | `sh /var/db/cloud-installer/install.sh self-update --rollback` | Switches back to the previous retained installer, when one is available. It does not roll back applications or packages. |
 | Update jail ports packages | `sh install.sh update-jails INSTANCE` | Refreshes `FreeBSD-ports` in the owned running jails. Review and approve each actual native `pkg` transaction, including removals. Base-system and Nextcloud core upgrades are not started. |
 | Update office VM packages | `sh install.sh update-vm INSTANCE` | For the running owned Euro-Office or Collabora VM, refreshes the same stable Alpine branch, shows an informative `apk` simulation, and asks before updating installed packages, including Docker Engine when selected. Docker images are not updated. |
+
+In v1.1.1, `update-vm` uses the running guest’s configured repositories for its
+current stable Alpine branch without requiring a fixed repository hostname.
+Native APK signature checks and the approval prompt remain in place.
 
 Self-update changes only the installer. The first activation does not create
 a previous selection for rollback. Keep the original installer and its boot
