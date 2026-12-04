@@ -8,7 +8,8 @@ and a second independent SSH connection.
 
 Follow [host preparation](Coexistence) and the [forwarding table](Installation-Guide#port-forwarding).
 Use a reviewed checkout or verified unpacked installer and retain that directory.
-Existing installations must use their original retained installer.
+Use recipes only for new deployments. Resume requires the original retained
+installer.
 
 ## 2. Edit a private example
 
@@ -80,9 +81,26 @@ Fresh examples include `"nextcloud_defaults": "v1"`. Set
 `resources/countries.json` and `resources/timezones.json` list the choices.
 These settings are independent; defaults are an empty phone region and `UTC`.
 
+### Enable AppAPI/HaRP
+
+HaRP is off by default, independent of the office choice. For a fresh install,
+set `"enable_harp": true` and supply an unused `harp_bridge` and positive
+`harp_vcpus`, `harp_memory_mb` (MiB) and `harp_disk_gib` (GiB). With HaRP enabled,
+use a non-overlapping private `/29` for Nextcloud and HaRP alone, or `/28` if
+office or Talk is also selected. Review the VM and network allocations in the plan.
+
+AppAPI setup is automatic when selected. Do not put credentials in the
+recipe. For external HTTPS, set
+`proxy_callback_address` and follow the
+[/exapps/ proxy guidance](Installation-Guide#external-https-proxy).
+
 ### Choose other versions
 
-The Nextcloud 35/PHP 8.5/MariaDB 12.3 defaults are editable. For example:
+Apache and MariaDB are the defaults. For a fresh install you can independently
+set `"web_server": "nginx"` or `"database": "postgresql"`. The
+`version_families.database` field takes a major for PostgreSQL (default `18`)
+or major.minor for MariaDB (default `12.3`). Nextcloud 35 and PHP 8.5 are
+editable defaults. For example, with MariaDB:
 
 ```json
 {"version_families": {"nextcloud": "36.0", "php": "8.6", "database": "11.4"}}
@@ -98,11 +116,9 @@ Untested choices show a warning before APPLY, including with `--yes`, but can
 still be attempted. Installation may fail if the software is unavailable or
 incompatible; the installer does not substitute other versions.
 
-The `resources/tested-versions.json` file records individual versions and optional
-tested combinations separately. Individual records do not mean their combination
-was tested. See
-[software versions](Software-Versions) for the format and how to edit it for new
-installations. Keep existing instance settings and their original installers unchanged.
+Individually tested versions do not mean their combination was tested.
+See [software versions](Software-Versions) for how to read the review.
+Keep existing instance settings and their original installers unchanged.
 
 ## 3. Review without changing the host
 

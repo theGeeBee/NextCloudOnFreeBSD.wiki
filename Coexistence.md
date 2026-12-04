@@ -95,16 +95,16 @@ be edited.
 
 ## Other bhyve guests
 
-Euro-Office and Collabora can share an initialized `vm-bhyve` manager with
-independently managed guests. The installer registers only its own named
-datastore and private switch. It leaves the manager's default datastore,
-global service setting and boot list alone. On a clean host it sets up a
-default directory without enabling the global `vm` service.
+Selected Euro-Office, Collabora CODE and HaRP VMs can share an initialized
+`vm-bhyve` manager with independently managed guests. The installer registers
+its own named datastore and private switch for each selected VM. It leaves the
+manager's default datastore, global service setting and boot list alone. On a clean
+host it sets up a default directory without enabling the global `vm` service.
 
-Use the project office service to stop or start just the selected office VM.
+Each selected VM has a separate project startup service.
 The administrator's `service vm stop` still has vm-bhyve's host-wide scope.
-Uninstall stops and unregisters only the project's VM and retains its disk by
-default. Existing guests and their settings are not changed.
+Uninstall stops and unregisters only the selected instance's VMs and retains
+their disks by default. Independent guests and their settings are not changed.
 
 ## After setup
 

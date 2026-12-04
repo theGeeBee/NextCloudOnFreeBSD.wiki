@@ -23,12 +23,13 @@ FreeBSD port of it. Its default is **Nextcloud 35**.
 | **Backup and restore** | Operator-managed; no integrated backup/restore for new deployments. Retained datasets are not backups | Integrated BorgBackup, scheduling and restoration through the AIO interface |
 | **Existing installations** | Creates new deployments; does not adopt or migrate existing installations | Provides documented migration procedures, including manual steps |
 
-This comparison covers new deployments. It is based on documentation reviewed on
-November 18, 2026—not a hands-on AIO test, an exhaustive feature list or a claim
-of feature parity. AIO features can change; consult its current documentation.
+This comparison covers new deployments with **NextcloudOnFreeBSD v1.1.0**. It
+is based on documentation reviewed on November 18, 2026—not a hands-on AIO
+test, an exhaustive feature list or a claim of feature parity. AIO features
+can change; consult its current documentation.
 
 The passive dashboard shows recorded state. See
-[maintenance actions](Software-Versions#maintain-a-completed-installation-v11)
+[current maintenance actions](Software-Versions#maintain-a-completed-installation)
 for supported update, rollback and package commands.
 
 ## Official AIO sources

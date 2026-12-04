@@ -18,9 +18,9 @@ for a short introduction, then read the [installation guide](Installation-Guide)
 The installer sets up Nextcloud on a prepared FreeBSD host; it does not install
 FreeBSD itself.
 
-**Stable v1.1.1:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1).
-This bugfix lets Alpine 3.25 office VMs install Docker from the image’s configured
-repositories, keeping APK signature checks in place.
+**Stable v1.2.0:** [release and downloads](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.2.0).
+[v1.1.1](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1)
+fixed office VM setup on Alpine 3.25.
 
 ## Explore the features
 
@@ -30,9 +30,11 @@ repositories, keeping APK signature checks in place.
 | Isolated FreeBSD services | Nextcloud in a native jail, with separate ZFS datasets and private networking per instance. | [Architecture](Architecture) · [Host preparation](Coexistence) |
 | Four office choices | Native ONLYOFFICE in a separate jail (default), Euro-Office or Collabora CODE in a dedicated Alpine VM, or Nextcloud only. You cannot switch an installed backend. | [Applications](Installation-Guide#1-applications) |
 | Apps and external storage | Client Push is included. Optional Talk adds a dedicated HPB/TURN jail; select other apps or connect existing SFTP or HTTP/HTTPS storage. | [Talk and HTTPS ports](Installation-Guide#port-forwarding) · [External storage](External-Storage) |
-| Versions, HTTPS and branding | Choose Nextcloud, PHP and MariaDB versions. Use Let's Encrypt, supplied certificates or an external HTTPS proxy. Opt out of project branding in the wizard or a recipe. | [Software versions](Software-Versions) · [Installation guide](Installation-Guide) |
+| Web server, database and versions | Apache and MariaDB remain the defaults. On a fresh install, choose Nginx or PostgreSQL independently and select Nextcloud, PHP and database versions. | [Software versions](Software-Versions) |
+| AppAPI/HaRP | Off by default. Available on a fresh install in a dedicated Alpine VM, with or without office. | [Applications](Installation-Guide#1-applications) |
+| HTTPS and branding | Use Let's Encrypt, supplied certificates or an external HTTPS proxy. Opt out of project branding in the wizard or a recipe. | [Installation guide](Installation-Guide) |
 
-See how the project differs from [official Nextcloud AIO](Nextcloud-AIO-comparison).
+See the [v1.1.0 comparison with official Nextcloud AIO](Nextcloud-AIO-comparison).
 
 Requires FreeBSD 15 or later (amd64).
 You also need ZFS and root access outside a jail.
@@ -52,10 +54,10 @@ original installer for Resume, recovery and removal. When the installer asks you
 to confirm network access, use a new independent SSH connection.
 
 The dashboard shows recorded state without checking for updates. Administrators
-can update or roll back the installer and run attended package
-updates in owned FreeBSD jails or Alpine
-office VMs. A compatible newer installer can verify or uninstall an eligible
-completed v1.1 instance. See [maintenance actions](Software-Versions#maintain-a-completed-installation-v11).
+can update or roll back the installer and run attended package updates in eligible
+owned FreeBSD jails or Alpine office VMs. A compatible newer installer can verify
+or uninstall an eligible completed instance.
+See [maintenance actions](Software-Versions#maintain-a-completed-installation).
 
 Manage Nextcloud core, the host OS and jail bases, and Docker images separately.
 [Uninstall](Uninstall) retains application data by default. Neither retained data

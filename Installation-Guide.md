@@ -2,10 +2,8 @@
 
 The default is **Nextcloud 35**. Select your applications and review the plan before installing.
 
-> **Stable v1.1.1:** get the installer from the
-> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.1.1).
-> This bugfix keeps the verified Alpine image’s repositories and trust keys
-> unchanged when installing Docker with APK in an office VM.
+> **Stable v1.2.0:** get the installer from the
+> [release page](https://github.com/theGeeBee/NextcloudOnFreeBSD/releases/tag/v1.2.0).
 
 Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 
@@ -17,12 +15,15 @@ Prefer a file? Use a [JSON recipe](Unattended-CLI-install).
 - Prepare a public HTTPS hostname and an assigned host IPv4 address. Static and
   DHCP both work; reserve the address if using DHCP.
 - Allow enough storage and memory; **16 GiB RAM or more** is recommended for defaults.
-- Euro-Office and CODE require working bhyve hardware or nested virtualization.
+- Working hardware virtualization for bhyve (or nested virtualization) is required
+  only if you select Euro-Office, Collabora CODE or AppAPI/HaRP.
 - Keep console recovery access and a second independent SSH connection available.
 - Use the original retained installer for existing installations; no migration is provided.
 
 The v1.1.0 runtime was qualified on FreeBSD 15.1-RELEASE. Earlier default-profile
-tests on 15.2-STABLE and 16-CURRENT do not cover every current profile.
+tests on 15.2-STABLE and 16-CURRENT are historical, not qualification of v1.2.0.
+v1.2.0 native checks on 15.1-RELEASE covered representative deployments, not every
+stack or feature combination.
 
 New deployments accept FreeBSD 15+ RELEASE, STABLE and CURRENT versions.
 Use a maintained RELEASE for production.
@@ -105,6 +106,9 @@ Supply `proxy_callback_address`: a private/VPN IPv4 by which managed services re
 the HTTPS frontend. It need not appear in public DNS. Set `proxy_networks` separately
 to the trusted source CIDRs seen by the HTTP backend. Talk media still reaches the host.
 
+If AppAPI/HaRP is selected, forward `/exapps/` through the same HTTPS frontend
+with WebSocket support. Do not publish HaRP, FRP or Docker ports.
+
 ### Optional management SSH
 
 Prefer LAN/VPN access. Outside access, if needed, must be restricted to management
@@ -116,8 +120,8 @@ sources at the router/firewall and in the selected management CIDR.
 | Optional Nextcloud jail SSH | TCP | 2201 → 2201 |
 | Optional native ONLYOFFICE jail SSH | TCP | 2202 → 2202 |
 
-Jail SSH forwards internally to port 22. There is no Talk-jail or office-VM SSH
-forward. Use the **host's management path** for KEEP checks.
+Jail SSH forwards internally to port 22. There is no SSH forwarding for Talk or
+either VM. Use the **host's management path** for KEEP checks.
 
 Do not expose office backends (8081 or CODE's 9980), databases, Redis, Client Push
 or Talk control services. Browser office access, Push and signaling use HTTPS.
@@ -164,6 +168,11 @@ detections without blocking or deleting files. Choose Nextcloud Mail (default)
 or SnappyMail and configure accounts afterward; neither installs a mail server
 or notification SMTP.
 
+**Enable AppAPI/HaRP** is off by default and is available for fresh installs with
+any office choice, including no office. It adds a separate Alpine/bhyve/Docker VM.
+AppAPI setup is automatic when selected.
+It does not install ExApps or run AppAPI Test Deploy.
+
 **External files** is off by default. Enable it to connect existing SFTP or
 HTTP/HTTPS storage, then set up connections in Nextcloud after installation.
 See [external storage and custom firewall rules](External-Storage) for setup
@@ -204,30 +213,32 @@ timezone also sets Nextcloud's fallback when a user's timezone is unknown.
 FreeBSD-ports **latest** is the default; **quarterly** is an explicit alternative.
 Signed `pkg install` may update pkg itself and required installed dependencies.
 Nextcloud defaults to the newest stable release in major 35; PHP 8.5 and
-MariaDB 12.3 are editable defaults. Apache24 stays fixed.
+MariaDB 12.3 are editable defaults. Apache and MariaDB remain the default stack.
 
-Under **Advanced software settings**, edit Nextcloud, PHP and MariaDB on one form:
+Under **Advanced software settings**, choose Apache or Nginx and MariaDB or
+PostgreSQL independently, and set Nextcloud, PHP and database versions on one
+form. These choices are for new installations only:
 
 - **Nextcloud:** a numeric family such as `36` or `36.0` selects the newest stable
   release within that family; `36.0.1` requests that exact stable release.
 - **PHP:** `8.6` selects `php86` and matching modules.
 - **MariaDB:** `11.4` selects `mariadb114-server` and `mariadb114-client`.
+- **PostgreSQL:** choose a major, such as `17` for `postgresql17-server` and
+  `postgresql17-client`. PostgreSQL defaults to 18 when selected.
 
 These examples show the input format. Untested choices show a warning before
 APPLY, but you can still try them. Installation may fail if the software is
 unavailable or incompatible; the installer does not substitute other versions.
 
-`resources/tested-versions.json` records individual versions and optional tested
-combinations separately. Individually tested selections receive an INFO note when
-their exact combination is unrecorded. See [software versions](Software-Versions)
-for selection details and how to edit the list for new installations.
+See [software versions](Software-Versions) for selection details and how to read
+the tested-version review.
 
 ### 3. Storage
 
 Choose an existing ZFS pool and leave room for growth and snapshots. **No installer
 quotas** is the default; optional quotas limit individual storage areas. For office
-VMs, virtual disk size and its containing dataset quota are separate limits;
-either can stop writes when full.
+VMs, virtual disk size and any quota on the containing dataset are separate
+limits; either can stop writes when full.
 
 ### 4. Networking
 
@@ -254,12 +265,14 @@ changes are your responsibility. No automatic refresh is installed.
 
 Jail SSH is off by default. Enabling it requires a public key, username and reviewed
 ports; access is key-only and management-restricted. `doas` root administration
-requires separate approval. This does not enable Talk-jail or office-VM SSH.
+requires separate approval. This does not enable SSH access to Talk or the VMs.
 
 ### 7. Resource budgets
 
-Review host and service memory, plus VM CPUs/disk where applicable. Reduce selections
-or provide more resources if the proposed total is too high.
+Review host and service memory, plus CPU and disk allocations for each selected
+VM. Euro-Office or Collabora CODE combined with AppAPI/HaRP uses two separate VMs.
+The default 16 GiB recommendation is not a sizing estimate for that combination
+or for ExApps. Leave headroom for ZFS and existing workloads.
 
 ### 8. Review
 
@@ -301,9 +314,10 @@ sh install.sh verify INSTANCE
 sh install.sh add-user INSTANCE
 ```
 
-Verify does not install, resume or upgrade. `add-user` creates a non-administrator.
-For the v1.1 dashboard and attended update commands, see
-[maintenance actions](Software-Versions#maintain-a-completed-installation-v11).
+Status shows recorded settings and progress. Verify checks the running
+deployment; it does not install, resume, upgrade
+or repair. `add-user` creates a non-administrator. For the dashboard and attended
+updates, see [maintenance actions](Software-Versions#maintain-a-completed-installation).
 Check login, file transfer, office edit/save and selected Talk calls on your network.
 Configure mail accounts and notification email separately, and test your backups.
 
@@ -333,10 +347,9 @@ Keep saved settings, credentials and referenced files unchanged. Follow any
 Resume continues unfinished setup. It reuses the prepared Talk address;
 Verify does not refresh services or firewall rules after a WAN change.
 
-For an eligible completed v1.1 instance, use `update-jails` for FreeBSD ports
-packages and `update-vm` for Alpine office VM packages. Review the native proposal,
-restart affected services, and run Verify. See
-[maintenance commands](Software-Versions#maintain-a-completed-installation-v11).
+For eligible completed instances, see
+[maintenance commands](Software-Versions#maintain-a-completed-installation)
+for attended jail or office VM package updates.
 Manage Nextcloud core, the host OS and jail bases, and Docker images separately.
 Keep tested backups; fresh installations do not include installer-managed backup or
 restore. For removal, see [Uninstall an instance](Uninstall).

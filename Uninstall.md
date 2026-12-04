@@ -1,25 +1,28 @@
 # Uninstall an instance
 
-Normal removal deletes the selected instance's jails/VM registration, private
-networking and owned startup configuration. **Application datasets, their snapshots
-and office VM disks stay on the host.** Other instances and shared infrastructure remain.
+Normal removal deletes the selected instance's jail roots, private networking
+and owned startup configuration. It stops and unregisters any selected office
+and HaRP VMs. **Application datasets and their snapshots stay on the host,
+including VM disks and ExApp data on the HaRP disk.** Other instances and shared
+infrastructure remain.
 
-Run as root and keep the original installer. Use it unless one of the v1.1
-paths below applies. Save and close editors, disconnect clients and
+Run as root and keep the original installer. Use it unless a compatibility
+path below applies. Save and close editors, disconnect clients and
 end calls. Keep console access and a second independent SSH connection. Removal is
 attended and has no `--yes` flag. Preserve any jail-local TLS keys or service settings
 you need before removal; these are not all kept with the application data.
 
 ## Installer compatibility
 
-A compatible newer installer can uninstall a completed,
-eligible v1.1 instance using its saved management receipt. Ownership and
-runtime checks still apply. Keep the original installer for Resume or recovery.
+A compatible newer installer can uninstall an eligible completed instance,
+including eligible v1.1 installations.
+Ownership and runtime checks still apply. Keep the original installer for
+Resume or recovery.
 
 ### Compatibility with v1.0.1 installations
 
-NextcloudOnFreeBSD v1.1 can delegate removal of completed v1.0.1 instances to
-their original, authenticated installer.
+The handoff introduced in v1.1 can delegate removal of completed v1.0.1
+instances to their original, authenticated installer.
 
 This requires the original installer at its original location. Application data
 is retained by default.
@@ -33,8 +36,7 @@ Keep the original v1.0.1 installer and consult the recovery instructions if
 removal cannot proceed. Do not manually delete shared Bastille or firewall
 configuration.
 
-This limitation does not prevent creating new instances with v1.1, but
-mixed-version removal compatibility has not been validated.
+This limitation does not prevent creating new instances.
 
 ## 1. Select the instance
 
@@ -69,8 +71,9 @@ Nextcloud jail running; the installer does not start stopped services.
 ![Optional database and configuration capture](images/installation-guide/release-uninstall-capture.png)
 
 The capture includes database records such as accounts, contacts and calendars,
-**not user files or data-directory encryption keys**. It is manual-recovery material,
-not accepted by ordinary Restore, and may be older than the retained files/database.
+**not user files, data-directory encryption keys, the HaRP VM disk or ExApp
+data**. It is manual-recovery material, not accepted by ordinary Restore, and
+may be older than the retained files/database.
 It is not a full synchronized backup. Keep your own tested backups.
 
 A requested capture failure stops removal before runtime deletion. Read the error
@@ -100,7 +103,7 @@ session is not enough; missing confirmation causes network rollback.
 Normal removal retains:
 
 - Application datasets and their snapshots: files, Nextcloud configuration, physical
-  databases, data-directory encryption keys and office storage/VM disks.
+  databases, data-directory encryption keys, office storage and selected VM disks.
 - Existing backups, host credentials and private audit records.
 - The removed-instance record and reserved name.
 
@@ -118,7 +121,8 @@ recovery instructions with the original installer if removal stops.
 sh install.sh remove INSTANCE --purge-data
 ```
 
-This also destroys owned application datasets and snapshots, including VM disks.
+This also destroys owned application datasets and snapshots, including selected
+VM disks and any ExApp data on the HaRP disk.
 It requires exact `PURGE INSTANCE` instead of `REMOVE INSTANCE`.
 **Purge is irreversible and is not the default.** An optional SQL capture does not
 replace a full backup. Existing backups, host credentials, audit records and the
